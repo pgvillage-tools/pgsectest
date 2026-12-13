@@ -26,7 +26,7 @@ func NewResultFromByteArrayArray(cols []string, values []interface{}) (r Result,
 
 func (r Result) OneField() (rv ResultValue, err error) {
 	if oldest := r.kv.Oldest(); oldest == nil {
-		return rv, fmt.Errorf("There should be at least one column in the one row to get OneField")
+		return rv, fmt.Errorf("there should be at least one column in the one row to get OneField")
 	} else if v, ok := oldest.Value.(ResultValue); !ok {
 		return rv, fmt.Errorf("Values should ResultValues")
 	} else {
@@ -142,7 +142,7 @@ func (rs Results) Compare(other Results) (err error) {
 
 func (rs Results) OneField() (rv ResultValue, err error) {
 	if len(rs) != 1 {
-		return rv, fmt.Errorf("There should be exactly one row to get OneField")
+		return rv, fmt.Errorf("there should be exactly one row to get OneField")
 	}
 	return rs[0].OneField()
 }

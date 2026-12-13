@@ -28,7 +28,7 @@ func (rv *ResultValue) Org() interface{} {
 }
 
 func FormattedString(s string) string {
-	return fmt.Sprintf("'%s'", strings.Replace(s, "'", "\\'", -1))
+	return fmt.Sprintf("'%s'", strings.ReplaceAll(s, "'", "\\'"))
 }
 
 func (rv *ResultValue) Formatted() string {
