@@ -80,11 +80,8 @@ func (c *Conn) RunQuery(query string, args ...interface{}) (result Results, err 
 	for _, fd := range rows.FieldDescriptions() {
 		fieldDescriptions = append(fieldDescriptions, string(fd.Name))
 	}
-	for {
-		if !rows.Next() {
-			break
-		}
-		if rows.Err() != nil {
+	for rows.Next() {
+		if err := rows.Err(); err != nil {
 			return result, err
 		}
 		values, err := rows.Values()

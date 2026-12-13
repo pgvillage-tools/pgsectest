@@ -13,7 +13,13 @@ func Initialize(logger *zap.SugaredLogger) {
 	log = logger
 }
 
-var InvalidOption = errors.New("invalid role option")
+// ErrInvalidOption is returned for an invalid role option
+var ErrInvalidOption = errors.New("invalid role option")
+
+// InvalidOption is ErrInvalidOption.
+//
+// Deprecated: use ErrInvalidOption.
+var InvalidOption = ErrInvalidOption //nolint:staticcheck // kept for compatibility
 
 type Dsn map[string]string
 
@@ -29,5 +35,5 @@ type Dsn map[string]string
 
 // connectStringValue uses proper quoting for connect string values
 func connectStringValue(objectName string) (escaped string) {
-	return fmt.Sprintf("'%s'", strings.Replace(objectName, "'", "\\'", -1))
+	return fmt.Sprintf("'%s'", strings.ReplaceAll(objectName, "'", "\\'"))
 }

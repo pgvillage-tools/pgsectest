@@ -30,7 +30,7 @@ func (ts TestScore) Flawless() float64 {
 
 func (ts TestScore) Validate() (err error) {
 	if ts.Min == ts.Max {
-		return fmt.Errorf("Score min cannot be the same as score max")
+		return fmt.Errorf("score min cannot be the same as score max")
 	}
 	return nil
 }
